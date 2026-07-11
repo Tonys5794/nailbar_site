@@ -75,7 +75,7 @@
   .g-item{aspect-ratio:1;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--nude)}
   .g-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
   .g-item:hover img{transform:scale(1.06)}
-  .g-cta{aspect-ratio:1;border-radius:16px;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:6px}
+  .g-cta{aspect-ratio:1;border-radius:16px;box-shadow:var(--shadow);background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:14px;gap:6px;cursor:pointer}
   .g-cta b{font-family:var(--serif);font-size:18px}
   .g-cta span{font-size:13px;opacity:.9}
 
@@ -99,6 +99,7 @@
   input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose)}
   form .btn{width:100%;margin-top:6px}
   .form-msg{display:none;background:#e5f5e8;color:#2e7d43;padding:14px;border-radius:12px;margin-top:14px;text-align:center;font-weight:500}
+  .form-alt{text-align:center;color:var(--muted);font-size:14px;margin-bottom:16px}
 
   footer{background:var(--ink);color:#e9ddd8;padding:40px 0;text-align:center}
   footer .socials{display:flex;gap:18px;justify-content:center;margin:16px 0}
@@ -131,7 +132,7 @@
         <a href="#gallery" onclick="closeMenu()">Работы</a>
         <a href="#reviews" onclick="closeMenu()">Отзывы</a>
         <a href="#contact" onclick="closeMenu()">Контакты</a>
-        <a href="#contact" class="btn" onclick="closeMenu()">Записаться</a>
+        <a href="#contact" class="btn" onclick="closeMenu();openBooking(event)">Записаться</a>
       </div>
       <button class="burger" onclick="toggleMenu()">☰</button>
     </nav>
@@ -145,7 +146,7 @@
       <h1>Ухоженные ручки — это про заботу о себе</h1>
       <p class="lead">Аккуратный маникюр, стойкое покрытие и дизайн под твоё настроение. Стерильные инструменты, уютная атмосфера, честные цены.</p>
       <div class="hero-cta">
-        <a href="#contact" class="btn">Записаться онлайн</a>
+        <a href="#contact" class="btn" onclick="openBooking(event)">Записаться онлайн</a>
         <a href="#services" class="btn btn-ghost">Услуги и цены</a>
       </div>
     </div>
@@ -232,7 +233,7 @@
       <div class="g-item"><img src="images/5.jpg" alt="Маникюр — работа 5" loading="lazy"></div>
       <div class="g-item"><img src="images/6.jpg" alt="Маникюр — работа 6" loading="lazy"></div>
       <div class="g-item"><img src="images/7.jpg" alt="Маникюр — работа 7" loading="lazy"></div>
-      <a class="g-cta" href="#contact"><b>Смотреть все →</b><span>@nailbar_by_anna</span></a>
+      <div class="g-cta" onclick="openBooking(event)"><b>Записаться →</b><span>@nailbar_by_anna</span></div>
     </div>
   </div>
 </section>
@@ -276,10 +277,12 @@
         <div class="info-row"><div class="ic">📞</div><div><b>Телефон</b><span>+7 (999) 123-45-67</span></div></div>
         <div class="info-row"><div class="ic">🕐</div><div><b>Часы работы</b><span>Пн–Сб, 10:00–20:00</span></div></div>
         <div class="info-row"><div class="ic">📷</div><div><b>Instagram</b><span>@nailbar_by_anna</span></div></div>
+        <div class="info-row"><div class="ic">📅</div><div><b>Онлайн-запись</b><span><a href="#" onclick="openBooking(event)" style="color:var(--rose-dark);font-weight:600">Выбрать время →</a></span></div></div>
       </div>
       <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitForm(event)">
         <input type="hidden" name="form-name" value="booking">
         <p style="display:none"><label>Не заполняйте: <input name="bot-field"></label></p>
+        <div class="form-alt">или оставьте заявку — перезвоним и подберём время</div>
         <div class="field">
           <label>Как вас зовут</label>
           <input type="text" name="name" required placeholder="Ваше имя">
@@ -321,6 +324,24 @@
 </footer>
 
 <script>
+  /* ============================================================
+     ОНЛАЙН-ЗАПИСЬ.
+     Вставь сюда ссылку записи клиента из Dikidi или YClients.
+     Пример Dikidi:  "https://dikidi.net/1234567"
+     Пока строка пустая — кнопки "Записаться" просто прокручивают
+     к форме заявки внизу (то есть сайт работает и без записи).
+     ============================================================ */
+  var BOOKING_URL = "";
+
+  function openBooking(e){
+    if(e) e.preventDefault();
+    if(BOOKING_URL){
+      window.open(BOOKING_URL, '_blank');
+    } else {
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    }
+  }
+
   function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
   function closeMenu(){document.getElementById('menu').classList.remove('open')}
   function submitForm(e){
