@@ -100,11 +100,23 @@
   form .btn{width:100%;margin-top:6px}
   .form-msg{display:none;background:#e5f5e8;color:#2e7d43;padding:14px;border-radius:12px;margin-top:14px;text-align:center;font-weight:500}
   .form-alt{text-align:center;color:var(--muted);font-size:14px;margin-bottom:16px}
+  .consent{display:flex;align-items:flex-start;gap:9px;margin-bottom:16px}
+  .consent input{width:auto;margin-top:3px;flex-shrink:0}
+  .consent label{font-size:12.5px;font-weight:400;color:var(--muted);margin:0;line-height:1.45}
+  .consent a{color:var(--rose-dark);text-decoration:underline}
 
   footer{background:var(--ink);color:#e9ddd8;padding:40px 0;text-align:center}
   footer .socials{display:flex;gap:18px;justify-content:center;margin:16px 0}
   footer a{color:#e9ddd8;font-size:15px}
   footer .fine{color:#9a877f;font-size:13px;margin-top:14px}
+  footer .legal{margin-top:10px}
+  footer .legal a{color:#c9b8b0;font-size:13px;text-decoration:underline}
+
+  .cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:960px;margin:0 auto;background:var(--ink);color:#f0e8e2;padding:16px 22px;border-radius:16px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 16px 50px rgba(0,0,0,.3);z-index:100}
+  .cookie p{font-size:14px;margin:0;flex:1;min-width:240px}
+  .cookie a{color:var(--rose);text-decoration:underline}
+  .cookie button{background:var(--rose-dark);color:#fff;border:none;border-radius:30px;padding:10px 24px;font-family:var(--sans);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+  .cookie.hidden{display:none}
 
   @media(max-width:760px){
     .menu{position:fixed;inset:66px 0 auto 0;flex-direction:column;background:var(--white);padding:20px;gap:18px;border-bottom:1px solid var(--line);display:none}
@@ -304,6 +316,10 @@
           <label>Комментарий (необязательно)</label>
           <textarea name="message" rows="3" placeholder="Удобный день, пожелания по дизайну…"></textarea>
         </div>
+        <div class="consent">
+          <input type="checkbox" id="consent" name="consent" required>
+          <label for="consent">Отправляя заявку, я даю согласие на обработку персональных данных и принимаю <a href="policy.html" target="_blank">Политику конфиденциальности</a>.</label>
+        </div>
         <button type="submit" class="btn">Отправить заявку</button>
         <div class="form-msg" id="formMsg">✓ Спасибо! Заявка отправлена, я свяжусь с вами в ближайшее время.</div>
       </form>
@@ -320,8 +336,14 @@
       <a href="#">WhatsApp</a>
     </div>
     <div class="fine">© 2026 Анна Соколова · Маникюр в Москве</div>
+    <div class="legal"><a href="policy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
+
+<div class="cookie" id="cookie">
+  <p>Мы используем файлы cookie, чтобы сайт работал корректно. Оставаясь на сайте, вы соглашаетесь с <a href="policy.html" target="_blank">Политикой конфиденциальности</a>.</p>
+  <button onclick="acceptCookies()">Принять</button>
+</div>
 
 <script>
   /* ============================================================
@@ -343,6 +365,12 @@
 
   function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
   function closeMenu(){document.getElementById('menu').classList.remove('open')}
+
+  function acceptCookies(){
+    try{localStorage.setItem('cookieOk','1');}catch(e){}
+    document.getElementById('cookie').classList.add('hidden');
+  }
+
   function submitForm(e){
     e.preventDefault();
     var form=e.target;
@@ -355,6 +383,10 @@
       })
       .catch(function(){alert('Не удалось отправить. Позвоните нам: +7 (999) 123-45-67');});
   }
+
+  window.addEventListener('DOMContentLoaded',function(){
+    try{ if(localStorage.getItem('cookieOk')){ document.getElementById('cookie').classList.add('hidden'); } }catch(e){}
+  });
 </script>
 </body>
 </html>
