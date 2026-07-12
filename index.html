@@ -50,11 +50,26 @@
   .stat b{display:block;font-family:var(--serif);font-size:26px;color:var(--rose-dark)}
   .stat span{font-size:13px;color:var(--muted)}
 
+  /* ФИШКА: бегущая строка преимуществ */
+  .marquee{background:var(--rose-dark);color:#fff;overflow:hidden;padding:15px 0}
+  .marquee-track{display:flex;gap:46px;width:max-content;animation:scroll 28s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee-item{font-family:var(--serif);font-size:18px;white-space:nowrap;display:flex;align-items:center;gap:46px}
+  .marquee-item::after{content:"✦";opacity:.55}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
   section{padding:72px 0}
   .section-head{text-align:center;max-width:600px;margin:0 auto 46px}
   .section-head h2{font-size:38px;margin-bottom:12px}
   .section-head p{color:var(--muted)}
   .eyebrow{color:var(--rose-dark);font-weight:600;text-transform:uppercase;letter-spacing:1.5px;font-size:13px;margin-bottom:10px}
+
+  /* ФИШКА: награды / бейджи доверия */
+  .awards-band{padding:46px 0}
+  .awards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .award{background:var(--nude);border-radius:16px;padding:24px 16px;text-align:center}
+  .award .ic{font-size:34px}
+  .award b{display:block;font-size:14px;margin-top:8px;color:var(--ink)}
 
   .services{background:var(--nude)}
   .price-list{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -86,6 +101,13 @@
   .review p{color:var(--muted);font-style:italic;margin-bottom:14px}
   .review .who{font-weight:600;font-size:15px}
 
+  /* ФИШКА: плашка акции */
+  .promo-band{padding:20px 0 72px}
+  .promo{background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;border-radius:24px;padding:38px 44px;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .promo h3{font-size:28px;margin-bottom:6px;color:#fff}
+  .promo p{opacity:.92}
+  .promo button{background:#fff;color:var(--rose-dark);border:none;padding:14px 30px;border-radius:40px;font-family:var(--sans);font-weight:600;font-size:15px;cursor:pointer;white-space:nowrap}
+
   .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px}
   .contact-info h3{margin-bottom:8px}
   .info-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:20px}
@@ -112,6 +134,12 @@
   footer .legal{margin-top:10px}
   footer .legal a{color:#c9b8b0;font-size:13px;text-decoration:underline}
 
+  /* ФИШКА: липкая кнопка записи */
+  .call-fab{position:fixed;right:22px;bottom:22px;z-index:90;background:var(--rose-dark);color:#fff;border:none;border-radius:50px;padding:15px 24px;font-family:var(--sans);font-weight:600;font-size:15px;cursor:pointer;box-shadow:0 10px 30px rgba(192,138,130,.5);display:flex;align-items:center;gap:9px}
+  .call-fab:hover{transform:translateY(-2px)}
+  .call-fab .pdot{width:9px;height:9px;background:#7bd88f;border-radius:50%;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(123,216,143,.7)}70%{box-shadow:0 0 0 10px rgba(123,216,143,0)}100%{box-shadow:0 0 0 0 rgba(123,216,143,0)}}
+
   .cookie{position:fixed;left:16px;right:16px;bottom:16px;max-width:960px;margin:0 auto;background:var(--ink);color:#f0e8e2;padding:16px 22px;border-radius:16px;display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 16px 50px rgba(0,0,0,.3);z-index:100}
   .cookie p{font-size:14px;margin:0;flex:1;min-width:240px}
   .cookie a{color:var(--rose);text-decoration:underline}
@@ -125,10 +153,12 @@
     .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
     .price-list,.review-grid{grid-template-columns:1fr}
     .gallery{grid-template-columns:repeat(2,1fr)}
+    .awards{grid-template-columns:repeat(2,1fr)}
     .hero h1{font-size:38px}
     .hero{padding:50px 0}
     section{padding:52px 0}
     .section-head h2{font-size:30px}
+    .call-fab{padding:13px 18px;font-size:14px}
   }
 </style>
 </head>
@@ -171,6 +201,36 @@
         <div class="stat"><b>6 лет</b><span>опыта</span></div>
         <div class="stat"><b>4.9★</b><span>рейтинг</span></div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ФИШКА 1: бегущая строка преимуществ -->
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">Стерильные инструменты</div>
+    <div class="marquee-item">Покрытие держится 3+ недели</div>
+    <div class="marquee-item">6 лет опыта</div>
+    <div class="marquee-item">Онлайн-запись 24/7</div>
+    <div class="marquee-item">1600+ довольных клиентов</div>
+    <div class="marquee-item">Кофе в подарок</div>
+    <div class="marquee-item">Стерильные инструменты</div>
+    <div class="marquee-item">Покрытие держится 3+ недели</div>
+    <div class="marquee-item">6 лет опыта</div>
+    <div class="marquee-item">Онлайн-запись 24/7</div>
+    <div class="marquee-item">1600+ довольных клиентов</div>
+    <div class="marquee-item">Кофе в подарок</div>
+  </div>
+</div>
+
+<!-- ФИШКА 2: награды / бейджи доверия -->
+<div class="awards-band">
+  <div class="wrap">
+    <div class="awards">
+      <div class="award"><div class="ic">🏆</div><b>Лучший мастер района 2025</b></div>
+      <div class="award"><div class="ic">⭐</div><b>4.9 на Яндекс.Картах</b></div>
+      <div class="award"><div class="ic">📗</div><b>200+ отзывов в 2ГИС</b></div>
+      <div class="award"><div class="ic">🎓</div><b>Сертифицированный мастер</b></div>
     </div>
   </div>
 </div>
@@ -276,6 +336,19 @@
   </div>
 </section>
 
+<!-- ФИШКА 3: плашка акции -->
+<div class="promo-band">
+  <div class="wrap">
+    <div class="promo">
+      <div>
+        <h3>Скидка 30% новому клиенту</h3>
+        <p>На первый маникюр по промокоду ПЕРВЫЙ. Действует до конца месяца.</p>
+      </div>
+      <button onclick="openBooking(event)">Записаться со скидкой</button>
+    </div>
+  </div>
+</div>
+
 <section id="contact">
   <div class="wrap">
     <div class="section-head">
@@ -340,27 +413,22 @@
   </div>
 </footer>
 
+<!-- ФИШКА 4: липкая кнопка записи -->
+<button class="call-fab" onclick="openBooking(event)"><span class="pdot"></span>Записаться</button>
+
 <div class="cookie" id="cookie">
   <p>Мы используем файлы cookie, чтобы сайт работал корректно. Оставаясь на сайте, вы соглашаетесь с <a href="policy.html" target="_blank">Политикой конфиденциальности</a>.</p>
   <button onclick="acceptCookies()">Принять</button>
 </div>
 
 <script>
-  /* ============================================================
-     ОНЛАЙН-ЗАПИСЬ.
-     Ссылка записи клиента из Dikidi. Чтобы сменить клиента —
-     просто замени ссылку в кавычках ниже.
-     Пусто ("") — кнопки прокручивают к форме заявки.
-     ============================================================ */
+  /* ОНЛАЙН-ЗАПИСЬ. Ссылка Dikidi. Смена клиента = замена ссылки ниже. */
   var BOOKING_URL = "https://dikidi.ru/2107557";
 
   function openBooking(e){
     if(e) e.preventDefault();
-    if(BOOKING_URL){
-      window.open(BOOKING_URL, '_blank');
-    } else {
-      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
-    }
+    if(BOOKING_URL){ window.open(BOOKING_URL, '_blank'); }
+    else { document.getElementById('contact').scrollIntoView({behavior:'smooth'}); }
   }
 
   function toggleMenu(){document.getElementById('menu').classList.toggle('open')}
