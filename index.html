@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Анна Соколова — мастер маникюра в Москве</title>
+<meta property="og:image" content="https://tonys5794.github.io/nailbar_site/images/1.jpg">
 <meta name="description" content="Маникюр, педикюр, наращивание и дизайн ногтей. Запись онлайн. Уютная студия в центре Москвы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -160,6 +161,50 @@
     .section-head h2{font-size:30px}
     .call-fab{padding:13px 18px;font-size:14px}
   }
+
+/* Portfolio refresh — responsive layout, accessible controls and image viewer */
+:root{--accent:var(--rose-dark,var(--violet,var(--amber,var(--gold,#af856c))));--surface:var(--white,var(--cream,var(--bg,#fff)));--text:var(--ink,var(--bone,var(--cream,#242424)))}
+html{scroll-padding-top:95px}
+body{overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%}a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a,input,select,textarea{touch-action:manipulation}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.btn{min-height:46px;display:inline-flex;justify-content:center;align-items:center;text-align:center;line-height:1.35}
+.burger{min-width:44px;min-height:44px}
+.hero-grid>*,.contact-grid>*,.about-grid>*{min-width:0}
+form input:not([type=checkbox]):not([type=hidden]),form select,form textarea{min-width:0;max-width:100%;font-size:16px;min-height:46px}
+form select{color:inherit}form select option{background:var(--surface);color:var(--text)}
+.form-msg{line-height:1.55;overflow-wrap:anywhere}
+.portfolio-disclaimer{font-size:12px;line-height:1.6;opacity:.8;margin:14px auto 0;max-width:550px;text-align:center}
+.booking-note{font-size:13px;line-height:1.5;margin:0 0 16px;color:inherit;opacity:.85}
+.reveal{opacity:1;transform:none}
+.portfolio-zoom{cursor:zoom-in}
+.portfolio-zoom img{transition:transform .35s ease}
+.portfolio-zoom:hover img{transform:scale(1.035)}
+.portfolio-lightbox{padding:0;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;background:rgba(15,13,12,.94);color:white;margin:0;z-index:9999}
+.portfolio-lightbox[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.portfolio-lightbox::backdrop{background:rgba(15,13,12,.94)}
+.portfolio-lightbox img{max-width:86vw;max-height:76vh;object-fit:contain;display:block;border-radius:4px}
+.portfolio-lightbox button{border:1px solid #ffffff50;background:#ffffff16;color:white;min-width:46px;min-height:46px;cursor:pointer;font-size:26px;border-radius:50%}
+.portfolio-lightbox .zoom-close{position:absolute;top:max(16px,env(safe-area-inset-top));right:16px}
+.portfolio-lightbox .zoom-nav{display:flex;align-items:center;gap:24px}
+.portfolio-lightbox .zoom-count{font:500 14px system-ui}
+.cookie{z-index:80;max-width:calc(100vw - 24px)}
+.call-fab{bottom:max(18px,env(safe-area-inset-bottom))}
+@media(max-width:860px){.menu{position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - 80px);overflow-y:auto}.menu a{padding:8px 0}.menu .btn{padding:12px 22px}.wrap{padding-left:20px;padding-right:20px}.hero-cta{gap:10px}.hero-cta .btn{flex:0 1 auto}.cookie{bottom:76px}.contact-grid{gap:22px}.contact-grid form{min-width:0}.stats{gap:8px}.call-fab{right:14px}.hero h1{overflow-wrap:normal}}
+@media(max-width:480px){.wrap{padding-left:17px;padding-right:17px}.hero-cta{display:grid;grid-template-columns:1fr;width:100%}.hero-cta .btn{width:100%}.hero-cta .link-under{justify-self:center}.cookie{flex-wrap:wrap;padding:14px;gap:8px}.cookie button{min-height:44px}.stat b{font-size:22px}.stat span{font-size:11px}.section-head,.sec-head,.head{margin-bottom:28px}.hero .eyebrow{letter-spacing:.13em}.call-fab{min-height:48px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+:root{--rose-dark:#9b5b59;--muted:#6d5e59;--nude:#f6eeea;--line:#eadbd3}
+.hero{background:linear-gradient(115deg,#fcf8f5,#f1e0db);padding:72px 0}
+.hero h1{font-size:clamp(38px,5vw,62px);letter-spacing:-.035em;line-height:1.06}
+.hero-card{padding:0;overflow:hidden;text-align:left;border-radius:22px;border:1px solid #fff}
+.hero-card .avatar-wrap{width:100%;height:clamp(260px,34vw,400px);border-radius:0;margin:0;box-shadow:none}
+.hero-card .avatar-wrap img{transform:none;object-position:center 25%}
+.hero-card h3,.hero-card>p{margin-left:24px;margin-right:24px}
+.hero-card .stats{margin:18px 24px 24px;text-align:center}
+.price-card{border:1px solid var(--line);box-shadow:0 8px 25px #62433a0a}
+.award .ic{font-size:24px}.award{border:1px solid var(--line);background:#fff}
+@media(max-width:760px){.hero{padding:44px 0}.hero-grid{gap:26px}.hero-card .avatar-wrap{height:300px}.hero-card .stats{margin:18px 18px 22px}.price-card{padding:20px}.hero-card h3{margin-top:17px}}
 </style>
 </head>
 <body>
@@ -185,7 +230,7 @@
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow">Студия маникюра · Москва</div>
-      <h1>Ухоженные ручки — это про заботу о себе</h1>
+      <h1>Маникюр, который хочется рассматривать</h1>
       <p class="lead">Аккуратный маникюр, стойкое покрытие и дизайн под твоё настроение. Стерильные инструменты, уютная атмосфера, честные цены.</p>
       <div class="hero-cta">
         <a href="#contact" class="btn" onclick="openBooking(event)">Записаться онлайн</a>
@@ -274,7 +319,7 @@
 
 <section id="about">
   <div class="wrap about-grid">
-    <img class="about-photo" src="images/about.jpg" alt="Мастер маникюра Анна Соколова" onerror="this.style.display='none'">
+    <img class="about-photo" src="images/anna.jpg" alt="Мастер маникюра Анна Соколова" onerror="this.style.display='none'">
     <div class="about-text">
       <div class="eyebrow">Обо мне</div>
       <h2>Привет, я Анна</h2>
@@ -364,9 +409,8 @@
         <div class="info-row"><div class="ic">📷</div><div><b>Instagram</b><span>@nailbar_by_anna</span></div></div>
         <div class="info-row"><div class="ic">📅</div><div><b>Онлайн-запись</b><span><a href="#" onclick="openBooking(event)" style="color:var(--rose-dark);font-weight:600">Выбрать время →</a></span></div></div>
       </div>
-      <form name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" onsubmit="submitForm(event)">
-        <input type="hidden" name="form-name" value="booking">
-        <p style="display:none"><label>Не заполняйте: <input name="bot-field"></label></p>
+      <form name="booking" onsubmit="submitForm(event)">
+        
         <div class="form-alt">или оставьте заявку — перезвоним и подберём время</div>
         <div class="field">
           <label>Как вас зовут</label>
@@ -394,7 +438,7 @@
           <label for="consent">Отправляя заявку, я даю согласие на обработку персональных данных и принимаю <a href="policy.html" target="_blank">Политику конфиденциальности</a>.</label>
         </div>
         <button type="submit" class="btn">Отправить заявку</button>
-        <div class="form-msg" id="formMsg">✓ Спасибо! Заявка отправлена, я свяжусь с вами в ближайшее время.</div>
+        <div class="form-msg" id="formMsg" role="status">Готово! Это пробная запись — данные не отправлены.</div>
       </form>
     </div>
   </div>
@@ -403,12 +447,9 @@
 <footer>
   <div class="wrap">
     <div class="logo" style="color:#fff">Nail Bar <span style="color:var(--rose)">by Anna</span></div>
-    <div class="socials">
-      <a href="#">Instagram</a>
-      <a href="#">Telegram</a>
-      <a href="#">WhatsApp</a>
-    </div>
+    
     <div class="fine">© 2026 Анна Соколова · Маникюр в Москве</div>
+    <p class="portfolio-disclaimer">Демонстрационный сайт. Фотографии, цены, отзывы и контакты приведены для примера; запись не отправляется.</p>
     <div class="legal"><a href="policy.html">Политика конфиденциальности</a></div>
   </div>
 </footer>
@@ -423,7 +464,7 @@
 
 <script>
   /* ОНЛАЙН-ЗАПИСЬ. Ссылка Dikidi. Смена клиента = замена ссылки ниже. */
-  var BOOKING_URL = "https://dikidi.ru/2109474";
+  var BOOKING_URL = "";
 
   function openBooking(e){
     if(e) e.preventDefault();
@@ -442,19 +483,38 @@
   function submitForm(e){
     e.preventDefault();
     var form=e.target;
-    var data=new URLSearchParams(new FormData(form)).toString();
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data})
-      .then(function(){
-        document.getElementById('formMsg').style.display='block';
-        form.querySelector('button').textContent='Отправлено ✓';
-        setTimeout(function(){form.reset();form.querySelector('button').textContent='Отправить заявку';},1500);
-      })
-      .catch(function(){alert('Не удалось отправить. Позвоните нам: +7 (999) 123-45-67');});
-  }
+      }
 
   window.addEventListener('DOMContentLoaded',function(){
     try{ if(localStorage.getItem('cookieOk')){ document.getElementById('cookie').classList.add('hidden'); } }catch(e){}
   });
+</script>
+<script>
+(function(){
+  var menu=document.getElementById('menu'),burger=document.querySelector('.burger');
+  if(burger&&menu){burger.setAttribute('aria-label','Открыть меню');burger.setAttribute('aria-controls','menu');burger.setAttribute('aria-expanded','false');
+    window.toggleMenu=function(){var opened=menu.classList.toggle('open');burger.setAttribute('aria-expanded',String(opened));burger.setAttribute('aria-label',opened?'Закрыть меню':'Открыть меню');};
+    window.closeMenu=function(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.setAttribute('aria-label','Открыть меню');};
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')window.closeMenu();});
+    document.addEventListener('click',function(e){if(!menu.contains(e.target)&&!burger.contains(e.target))window.closeMenu();});
+  }
+  window.openBooking=function(e){if(e)e.preventDefault();if(window.closeMenu)window.closeMenu();var target=document.querySelector('#contact');if(target)target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+  window.submitForm=function(e){e.preventDefault();var form=e.target,msg=form.querySelector('.form-msg');if(msg){msg.textContent='Готово! Вы проверили форму записи. Это демонстрация — данные не отправлены.';msg.setAttribute('role','status');msg.style.display='block';}form.reset();};
+  document.querySelectorAll('form').forEach(function(f){
+    var note=document.createElement('p');note.className='booking-note';note.textContent='Пробная запись: используйте вымышленные данные.';f.prepend(note);
+    f.querySelectorAll('input[type=text],input[type=tel],textarea,select').forEach(function(el){if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',el.getAttribute('placeholder')||(el.tagName==='SELECT'?'Выберите услугу':'Комментарий'));el.setAttribute('autocomplete','off');});
+  });
+  document.querySelectorAll('iframe').forEach(function(el){if(!el.title)el.title='Карта';});
+  var nodes=Array.from(document.querySelectorAll('#gallery img,.gal img,#works .w'));
+  var entries=nodes.map(function(node,i){var src=node.tagName==='IMG'?node.getAttribute('src'):node.style.backgroundImage.replace(/^url\(["']?|["']?\)$/g,'');return {node:node,src:src,label:node.getAttribute('alt')||'Работа '+(i+1)};}).filter(function(a){return a.src;});
+  if(!entries.length||!('HTMLDialogElement' in window))return;
+  var dialog=document.createElement('dialog');dialog.className='portfolio-lightbox';dialog.setAttribute('aria-label','Просмотр портфолио');dialog.innerHTML='<button class="zoom-close" aria-label="Закрыть">×</button><img alt=""><div class="zoom-nav"><button class="zoom-prev" aria-label="Предыдущая фотография">‹</button><span class="zoom-count" aria-live="polite"></span><button class="zoom-next" aria-label="Следующая фотография">›</button></div>';document.body.appendChild(dialog);
+  var active=0,previous=null,photo=dialog.querySelector('img'),count=dialog.querySelector('.zoom-count');
+  function show(i){active=(i+entries.length)%entries.length;photo.src=entries[active].src;photo.alt=entries[active].label;count.textContent=(active+1)+' / '+entries.length;}
+  function open(i){previous=entries[i].node;show(i);if(!dialog.open){dialog.showModal();document.body.style.overflow='hidden';}}
+  entries.forEach(function(a,i){a.node.classList.add('portfolio-zoom');a.node.tabIndex=0;a.node.setAttribute('role','button');a.node.setAttribute('aria-label','Увеличить: '+a.label);a.node.addEventListener('click',function(){open(i);});a.node.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(i);}});});
+  dialog.querySelector('.zoom-close').onclick=function(){dialog.close();};dialog.querySelector('.zoom-prev').onclick=function(){show(active-1);};dialog.querySelector('.zoom-next').onclick=function(){show(active+1);};dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.close();});dialog.addEventListener('close',function(){document.body.style.overflow='';if(previous)previous.focus();});dialog.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(active-1);if(e.key==='ArrowRight')show(active+1);});
+})();
 </script>
 </body>
 </html>
